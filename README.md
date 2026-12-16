@@ -24,6 +24,7 @@ Mathematics used for these models.
 	- Exponential and geometric growth
 	- Very easy calculus concepts (rates of change, estimating derivatives by finding tangent lines to a curve)
 	- Euler method
+
 Sources.
 - [https://www.cdc.gov/cfa-modeling-and-forecasting/modeling-handbook/mh-overview.html](https://www.cdc.gov/cfa-modeling-and-forecasting/modeling-handbook/mh-overview.html)
 - [https://en.wikipedia.org/wiki/Emergence](https://en.wikipedia.org/wiki/Emergence)
