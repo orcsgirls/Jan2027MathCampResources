@@ -4,6 +4,7 @@ Resources, homeworks, etc. for the Math Behind Epidemic Simulations camp in Janu
 ## Course Content / Notes
 
 **DAY 1 - OVERVIEW**
+
 Modeling natural systems.
 - A model is a simplification of a complex system. (For example, a map is a model of the geography of a certain location. It doesn't show every blade of grass or pebble, but it shows most of the important things like where forests and mountains are.)
 - Modeling natural systems can help us understand how they work, and predict how they will behave in the future. They also help us recognize the emergent properties of these systems. Emergent properties are patterns that you can only recognize by looking at a system as a whole and how the pieces of it work together, but that you don't see reflected in these pieces. (For example, a flock of birds or school of fish can move in a complex way as a group, but the individual birds or fish don't decide to move in that way.)
