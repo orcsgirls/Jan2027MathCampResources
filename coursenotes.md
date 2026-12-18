@@ -1,4 +1,4 @@
-# Course Notes 
+# The Math Behind Epidemic Simulations - Course Notes
 
 Anyone can read these; students who need help with homework, volunteers who want to review content before the class starts, whatever. Enjoy.
 
