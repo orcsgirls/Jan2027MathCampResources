@@ -15,7 +15,7 @@ To create working models, we have to engage in **systems thinking**. This means 
 
 Another part of creating models is **model appraisal**. Look critically at a model you've created - does it answer the questions you want it to answer? Is the complexity of the model appropriate to your goals? (For example, you don't want to spend weeks working on a complex, resource-intensive model that can only forecast the next month or so.)
 
-### Epidemic modeling.
+#### Epidemic modeling.
 
 Models that focus on the transmission of infectious diseases help public health authorities take preventative measures, and simulate the efficacy of these measures. With outbreaks of diseases we know little about or haven't seen outbreaks of in the past, creating good models can be challenging due to a lack of data.
 
