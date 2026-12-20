@@ -1,7 +1,6 @@
 # The Math Behind Epidemic Simulations - Course Notes
 
 Anyone can read these; students who need help with homework, volunteers who want to review content before the class starts, whatever. Enjoy.
-
 ## DAY 1 - OVERVIEW
 
 ### Modeling natural systems.
@@ -72,7 +71,7 @@ Don't forget to tie it all back to epidemic modeling! Why would having a cluster
 
 The **probability** a specific event will occur when all outcomes are equally likely, written $P(event)$, is calculated by dividing the number of outcomes where the event occurs by the total number of possible outcomes. (For example, when rolling a 6-sided die, $P(3) = \frac{1}{6}$ and $P(even) = \frac{3}{6} = \frac{1}{2}$.)
 
-Before we go any further, a misconception: just because something is random doesn't mean there's no pattern, or that everything happens with equal probability. (Demonstrate with an example: rolling two 6-sided dice and adding the numbers you get together. Make a table of all the possible sums you could get. There isn't an equal probability of getting each sum! Or better yet - have the students do this as an exercise and report what they find themselves.)
+Before we go any further, a misconception: just because something is random doesn't mean there's no pattern, or that absolutely anything can happen. (Demonstrate with an example: rolling two 6-sided dice and adding the numbers you get together. Make a table of all the possible sums you could get. There isn't an equal probability of getting each sum! Or better yet - have the students do this as an exercise and report what they find themselves.)
 
 Two events A and B are **independent** if knowing whether or not A occurred doesn't have an impact on how likely B is to occur. This will be very important later. (For example, when rolling two seperate dice, the probabilities each will roll an even number is independent. However when drawing two cards from a deck without replacing them again, the suit of the first card you draw impacts the probability that the next card will have a certain suit.)
 
@@ -124,12 +123,62 @@ The students will probably ask lots of questions like "why aren't some of the in
 
 ### Compartmental models.
 
+Compartmental models group a population into **compartments** based on common traits. Think of taking all the agents from an agent based model and sorting them into buckets based on their status. One of the simplest compartmental models used to model disease spread is the **SIR (Susceptible-Infectious-Recovered) model**. 
+
+As time progresses in the model, the number of people in each compartment changes based on the attributes of the disease: the rate at which people move from the "susceptible" bucket to the "infectious" bucket is called the **transmission rate**, and the rate at which people move from the "infectious" bucket to the "recovered" bucket is the **recovery rate**. 
+
+You can complicate things further by adding more compartments, and more ways in which people can shift between those compartments. For example, you could add a "vaccinated" compartment, or an "immune" compartment, or a "dead" compartment. You could also have people shift back to the "susceptible" compartment after being infectious at some rate, or have a rate at which immunity wanes and shifts people back to the "susceptible" compartment from the "immune" compartment.
+
+Because the transmission and recovery rates are often different within different age groups of the population, you can also create an **age-structured compartmental model** which splits the population into 2 or more age categories, and then creates a mini SIR model for each of those. 
+
+Another extension of this is **metapopulation models**, which represent different populations interacting with each other. Each population has its own mini SIR model, but the populations interact with each other at the **between-population contact rate**. This would be a helpful model to implement in a context where populations are more dense in some areas, so those areas might have a different transmission rate. (For example, say you were modeling the spread of disease in southern California: you might want to make a metapopulation model, because the transmission rate is likely higer in Los Angeles than Bakersfield, but there's still contact between the two cities.)
 ### Exponential and geometric growth.
 
+A **geometric sequence** is a sequence where you multiply a **term** by some number, called the **common ratio**, to get to the next term. We say that geometric sequences show **geometric growth** or are growing geometrically. For example,
+$$1, 2, 4, 8, 16, 32, ...$$
+is a geometric sequence starting with $1$ where the common ratio is $2$. 
+
+If you're given the first term of a sequence and its common ratio, can you think of an algorithm that generates as many of the subsequent terms of the sequence as you want? Have the students try an example first: if the first term is $3$ and the common ratio is $5$, can they write out some more numbers in the sequence? Can they devise a general formula for some term of the sequence, given the first term and common ratio? (Answer: $A_n = A_0 \times r^n$, where $A_0$ is the first term and $r$ is the common ratio.)
+
+Geometric growth is **discrete**. This means that if you have a geometric sequence $A$, you can find $A_3$, and $A_{20}$, and $A_{10000001}$, but you can't find $A_{2.5}$ or any value of $n$ that isn't a whole number. If you were to graph the values of the sequence on a plot that puts $n$ against $A_n$, there'd be gaps between each of the terms. 
+
+**Exponential growth** sort of fills in these gaps between the terms. Instead of thinking about $n$, the place in the discrete sequence of the value we're talking about, we'll use the variable $t$ to describe its place along a sliding scale of time. Now, we'll calculate a value as
+$$A(t) = A_0 \times e^{kt}$$
+where $A_0$ is te inital value and $k$ is the percentage by which the value increases every time $t$ increases by $1$.  The constant $e$ is approximately equal to $2.718$, and is used when describing the continuous growth of a value. We'll talk about why $e$ is special and why we use it a bit later.
 ### Calculus concepts.
 
-### Euler method.
+A **rate of change** tells you how much one quantity changes, when another changes by one unit. For example, saying a car is moving at 50 miles per hour is describing the rate of change of the position of the car: its position is changing by 50 miles, when the time changes by one hour. Similarly, saying the car is accelerating at 10 miles per hour per second is describing the rate of change of its speed: its speed is increasing by 10 miles per hour, when the time changes by one second.
 
+On a graph, the rate of change is represented by a **slope**. If you have a line of slope $2$, the $y$ value is changing by $2$ every time the $x$ value changes by $1$. The average rate of change between two points $(x_1, y_1)$ and  $(x_2, y_2)$ on any graph is calculated
+$$\frac{y_2 - y_1}{x_2 - x_1}$$
+If you draw a line between the points $(x_1, y_1)$ and  $(x_2, y_2)$, it has slope $\frac{y_2 - y_1}{x_2 - x_1}$, and is called the **secant line** between those points. Have the students practice drawing secant lines between points on funky-looking graphs and finding their slopes.
+
+Think about scooting two points along the line closer and closer together. What happens to the secant line between those points? What does the slope of this line mean once the two points are so close together that they're almost the same point? 
+
+We call this line that touches the graph at one point the  **tangent line**, and the slope of it is the **instantaneous rate of change** at that point. So, say your graph showed the position of a car with respect to time. What would the instantaneous rate of change at a point represent? When you learn calculus, you'll learn how to calculate the instantaneous rate of change by calculating the derivative of a function. 
+
+You can estimate the approximate instantaneous rate of change at a point $(x, f(x))$ for a function $f$ by finding
+$$\frac{f(x + h) - f(x)}{h}$$
+for very small values of $h$. This is an approximation of $f'$, the derivative of the function $f$. You can also write $\frac{dy}{dx}$ and it means pretty much the same thing.
+
+If the instantaneous rate of change is positive, the value is increasing; if it's negative, the value is decreasing; and if it's $0$ then the value isn't changing at all.
+
+Ask the students: graph a function that grows exponentially on the xy coordinate plane. What's happening to the tangent line as $x$ increasing?
+### Euler's method.
+
+**Euler's method** is a way to approximate what a curve looks like, using the tangent lines to the curve at some points. If you know a point on the curve, and approximately how steep the curve is between that point and the next point, you can draw a straight line between the two to approximate the curve. This helps you graph a function if you only know the instantaneous rate of change of the function at some points.
+
+Say you have the following **differential equation**:
+$$\frac{dy}{dx} = y$$
+This means that the rate of change of $y$ at some point $(x, y)$ is equal to $y$. You also know that the point $(0, 0)$ is on the curve. Now, you can try to construct the curve using this information. (Have the students do it themselves - plot the point $(0, 0)$ and use the equation to find more points on the curve, joined by lines.)
+
+### Application to compartmental models.
+
+-
+
+### Building a working model in Python.
+
+-
 
 ## RECOMMENDED READING (for curious students and volunteers)
 
