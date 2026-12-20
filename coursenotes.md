@@ -72,7 +72,7 @@ Don't forget to tie it all back to epidemic modeling! Why would having a cluster
 
 The **probability** a specific event will occur when all outcomes are equally likely, written $P(event)$, is calculated by dividing the number of outcomes where the event occurs by the total number of possible outcomes. (For example, when rolling a 6-sided die, $P(3) = \frac{1}{6}$ and $P(even) = \frac{3}{6} = \frac{1}{2}$.)
 
-Before we go any further, a misconception: just because something is random doesn't mean there's no pattern, or that absolutely anything can happen. (Demonstrate with an example: rolling two 6-sided dice and adding the numbers you get together. Make a table of all the possible sums you could get. There isn't an equal probability of getting each sum! Or better yet - have the students do this as an exercise and report what they find themselves.)
+Before we go any further, a misconception: just because something is random doesn't mean there's no pattern, or that everything happens with equal probability. (Demonstrate with an example: rolling two 6-sided dice and adding the numbers you get together. Make a table of all the possible sums you could get. There isn't an equal probability of getting each sum! Or better yet - have the students do this as an exercise and report what they find themselves.)
 
 Two events A and B are **independent** if knowing whether or not A occurred doesn't have an impact on how likely B is to occur. This will be very important later. (For example, when rolling two seperate dice, the probabilities each will roll an even number is independent. However when drawing two cards from a deck without replacing them again, the suit of the first card you draw impacts the probability that the next card will have a certain suit.)
 
