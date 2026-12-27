@@ -32,7 +32,7 @@ When we explore compartmental models, we'll talk about:
 	- Very easy calculus concepts (rates of change, estimating derivatives by finding tangent lines to a curve)
 	- Euler method
 
-### Sources.
+### Resources.
 - https://www.cdc.gov/cfa-modeling-and-forecasting/modeling-handbook/mh-overview.html
 - https://en.wikipedia.org/wiki/Emergence
 - https://en.wikipedia.org/wiki/Systems_thinking
@@ -105,7 +105,7 @@ The constant variables: the nodes, the edges, the edge weights $\omega$ of each 
 
 The variables that change: the number of infected and uninfected nodes.
 
-Central run loop of the program.
+Central run loop of the program:
 1. Loop over the edges of each infectious node in each time window.
 2. For each edge, calculate the probability of transmission to the new uninfected node. Use this to randomly either infect that node or leave it uninfected.
 3. For simplicity, the newly infected nodes become immediately infectious at the beginning of the next time window.
@@ -113,7 +113,7 @@ Central run loop of the program.
 
 The students will probably ask lots of questions like "why aren't some of the infected people dying" or "what about when they recover" or "what about immunity". This model is really simple on purpose; adding tons of features stacks up quickly and everyone would get stuck in debugging hell if they tried to add them all at once. Encourage them to add these features to their model and check out my examples in this repo for pointers.
 
-### Sources.
+### Resources.
 - https://networksciencebook.com
 - https://stats.libretexts.org/Bookshelves/Probability_Theory/Supplemental_Modules_(Probability)/Probability_and_Independence
 - https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Combinatorics_and_Graph_Theory_%28Guichard%29/05%3A_Graph_Theory/5.01%3A_The_Basics_of_Graph_Theory
@@ -174,14 +174,40 @@ This means that the rate of change of $y$ at some point $(x, y)$ is equal to $y$
 
 ### Application to compartmental models.
 
--
+Each arrow in our SIR model represents a rate of change of the number of people in each compartment. It generally takes the format "number of people people per time period" - so, for example, transmission rate might be "5 people per day", and that would mean that on average 5 new susceptible people are infected each day. 
 
+The mechanics of a compartmental SIR model can be described by the following system of equations: 
+$$S + I + R = N$$
+$$\frac{dS}{dt} = -\beta \frac{SI}{N}$$
+$$\frac{dI}{dt} = \beta \frac{SI}{N} - \gamma I$$
+$$\frac{dR}{dt} = \gamma I$$
+where $\beta$ is the transmission rate and $\gamma$ is the recovery rate for the disease. Using this information and the number of people in each compartment at some time $t$, we can either use multivariable calculus or Euler's method to project the number of people in each compartment in the near future.
+
+Give the students a simple example and have them draw out charts for $S$, $I$, and $R$ by hand. What do they notice about the shape of each one? 
 ### Building a working model in Python.
 
--
+Let the students go to breakout rooms together and work on a simple SIR compartmental model of disease spread. This is too difficult to write from scratch, so they'll need quite a few helper functions that let them visualize the counts in each compartment as a line graph. Have breakout room leads talk through the program's run loop, which variables stay constant, and which change throughout the program.
 
+Constant variables: transmission rate $\beta$, recovery rate $\gamma$, total population
+
+Changing variables: numbers of susceptible ($S$), infected ($I$), and recovered ($R$) individuals, and the time counter $t$. 
+
+They'll fill out a function that implements the actual run loop of the program:
+- Increase the time counter $t$.
+- Change $S$, $I$, and $R$ according to $\beta$ and $\gamma$. 
+- Redraw the graph using a helper function.
+
+Once they've done this, have them edit their model to account for more factors. What if you add a compartment for dead individuals and set a lethality rate for the disease? How might increased prevention measures such as social distancing affect the graph, and what variables would it change? What trends do you notice as you tweak the values of constant variables?
+
+### Resources.
+- https://www.biointeractive.org/classroom-resources/modeling-disease-spread
+- https://math.libretexts.org/Courses/Northwest_Florida_State_College/MGF_1130%3A_Mathematical_Thinking_(Godwin)/02%3A_Problem_Solving/2.06%3A_Exponential_(Geometric)_Growth
+- https://math.libretexts.org/Courses/Mount_Royal_University/Calculus_for_Scientists_I/3%3A_Derivatives/3.0%3A_Tangent_lines_and_Rates_of_change
+- https://math.libretexts.org/Bookshelves/Calculus/Active_Calculus_(Boelkins_et_al.)/07%3A_Differential_Equations/7.03%3A_Euler's_Method
+- https://math.libretexts.org/Bookshelves/Applied_Mathematics/Mathematical_Biology_(Chasnov)/04%3A_Infectious_Disease_Modeling/4.03%3A_The_SIR_Epidemic_Disease_Model
 ## RECOMMENDED READING (for curious students and volunteers)
 
 - https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Introduction_to_the_Modeling_and_Analysis_of_Complex_Systems_(Sayama)/15%3A_Basics_of_Networks
 - https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Introduction_to_the_Modeling_and_Analysis_of_Complex_Systems_(Sayama)/16%3A_Dynamical_Networks_I__Modeling
 - https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Introduction_to_the_Modeling_and_Analysis_of_Complex_Systems_(Sayama)/19%3A_AgentBased_Models
+- https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Introduction_to_the_Modeling_and_Analysis_of_Complex_Systems_(Sayama)/04%3A_DiscreteTime_Models_I__Modeling
