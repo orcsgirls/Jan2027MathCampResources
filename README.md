@@ -2,4 +2,4 @@
 
 Resources, homeworks, example programs, etc. for the Math Behind Epidemic Simulations camp in January - February 2027.
 
-Take a look at [coursenotes.md](coursenotes.md) to review content.
+Take a look at [the course notes](coursenotes.pdf) to review content.
